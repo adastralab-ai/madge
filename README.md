@@ -385,6 +385,8 @@ It could happen that the files you're not seeing have been skipped due to errors
 
 Madge uses [dependency-tree](https://www.npmjs.com/package/dependency-tree) which uses [filing-cabinet](https://www.npmjs.com/package/filing-cabinet) to resolve modules. However it requires configurations for each file type (js/jsx) and (ts/tsx). So provide both `webpackConfig` and `tsConfig` options to madge.
 
+This fork supports TypeScript 7 only. TypeScript 7 does not expose a JavaScript API, so Madge bundles the TypeScript 6 compatibility API internally while your project continues to use the TypeScript 7 compiler.
+
 ## Using mixed import syntax in the same file?
 
 Only one syntax is used by default. You can use both though if you're willing to take the degraded performance. Put this in your madge config to enable mixed imports.
