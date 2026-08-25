@@ -2,7 +2,7 @@
 'use strict';
 
 const madge = require('../lib/api');
-const ts = require('typescript-legacy');
+const ts = require('../lib/typescript');
 require('should');
 
 describe('TypeScript', () => {

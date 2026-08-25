@@ -31,7 +31,7 @@
     "test": "npm run lint && npm run mocha",
     "mocha": "mocha test/*.js",
     "watch": "mocha --watch --growl test/*.js",
-    "lint": "eslint bin/cli.js lib test/*.js",
+    "lint": "eslint bin/cli.js lib test/*.js test/package/*.js",
     "debug": "node bin/cli.js --debug bin lib",
     "generate": "npm run generate:small && npm run generate:madge",
     "generate:small": "bin/cli.js --image /tmp/simple.svg test/cjs/circular/a.js",
@@ -55,12 +55,10 @@
     "rc": "^1.2.8",
     "stream-to-array": "^2.3.0",
     "ts-graphviz": "^2.1.2",
-    "typescript-legacy": "npm:typescript@^6.0.3",
     "walkdir": "^0.4.1"
   },
   "bundleDependencies": [
-    "dependency-tree",
-    "typescript-legacy"
+    "dependency-tree"
   ],
   "peerDependencies": {
     "typescript": "^7.0.0"
