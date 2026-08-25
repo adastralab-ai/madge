@@ -7,18 +7,18 @@ const fs = require('fs').promises;
 const os = require('os');
 const path = require('path');
 const {promisify} = require('util');
-const packageJson = require('../package.json');
+const packageJson = require('../../package.json');
 
 const exec = promisify(execFile);
 
 describe('Packaged TypeScript 7 support', function () {
-	this.timeout(60000);
+	this.timeout(120000);
 	let tempDir;
 
 	before(async () => {
 		tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'madge-package-'));
 		const {stdout} = await exec('npm', ['pack', '--json', '--pack-destination', tempDir], {
-			cwd: path.join(__dirname, '..'),
+			cwd: path.join(__dirname, '..', '..'),
 			encoding: 'utf8'
 		});
 		const packed = JSON.parse(stdout);
@@ -51,7 +51,7 @@ describe('Packaged TypeScript 7 support', function () {
 		}));
 		await fs.writeFile(path.join(projectDir, 'src', 'index.ts'), 'import {User} from \'@models/user\';\nexport const user = new User();\n');
 		await fs.writeFile(path.join(projectDir, 'src', 'models', 'user.ts'), 'export class User {}\n');
-		await fs.copyFile(path.join(__dirname, 'package', 'runner.js'), path.join(projectDir, 'runner.js'));
+		await fs.copyFile(path.join(__dirname, 'runner.js'), path.join(projectDir, 'runner.js'));
 		await exec('npm', ['install', '--no-audit', '--no-fund'], {cwd: projectDir});
 
 		const {stdout: compilerVersion} = await exec(path.join(projectDir, 'node_modules', '.bin', 'tsc'), ['--version']);
@@ -79,7 +79,7 @@ describe('Packaged TypeScript 7 support', function () {
 			exec('npm', ['install', '--no-audit', '--no-fund'], {cwd: projectDir}),
 			(error) => {
 				assert.match(error.stderr, /ERESOLVE/u);
-				assert.ok(error.stderr.includes(`peer typescript@"${packageJson.peerDependencies.typescript}"`));
+				assert.ok(error.stderr.includes(`peerOptional typescript@"${packageJson.peerDependencies.typescript}"`));
 
 				return true;
 			}

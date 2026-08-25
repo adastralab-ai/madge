@@ -32,12 +32,13 @@
     "mocha": "mocha test/*.js",
     "watch": "mocha --watch --growl test/*.js",
     "lint": "eslint bin/cli.js lib test/*.js test/package/*.js",
+    "test:package": "mocha test/package/package.js",
     "debug": "node bin/cli.js --debug bin lib",
     "generate": "npm run generate:small && npm run generate:madge",
     "generate:small": "bin/cli.js --image /tmp/simple.svg test/cjs/circular/a.js",
     "generate:madge": "bin/cli.js --image /tmp/madge.svg bin lib",
     "test:output": "./test/output.sh",
-    "release": "npm test && release-it"
+    "release": "npm test && npm run test:package && release-it"
   },
   "funding": {
     "type": "individual",
@@ -62,6 +63,11 @@
   ],
   "peerDependencies": {
     "typescript": "^7.0.0"
+  },
+  "peerDependenciesMeta": {
+    "typescript": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@aptoma/eslint-config": "^7.0.1",
